@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Meet Pusheen — a playful, floating promo experience full of balloons, pizza, naps and merch." />
+  <title>Pusheen · A Floofy Little World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#meet">Skip to content</a>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <!-- Background cloud parallax layer -->
+    <div class="hero__clouds" data-parallax="clouds" aria-hidden="true">
+      <svg class="cloud cloud--1" viewBox="0 0 200 90" width="200" height="90"><use href="#cloud" /></svg>
+      <svg class="cloud cloud--2" viewBox="0 0 200 90" width="160" height="72"><use href="#cloud" /></svg>
+      <svg class="cloud cloud--3" viewBox="0 0 200 90" width="240" height="108"><use href="#cloud" /></svg>
+      <svg class="cloud cloud--4" viewBox="0 0 200 90" width="130" height="58"><use href="#cloud" /></svg>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__copy" data-parallax="copy">
+        <p class="eyebrow">Say hello to</p>
+        <h1 class="hero__title">Pusheen<span class="hero__dot">.</span></h1>
+        <p class="hero__lede">A round little cat floating through your day with balloons, snacks &amp; endless naps.</p>
+        <a class="btn btn--primary" href="#merch">Grab the merch</a>
+      </div>
+
+      <!-- Pusheen holding balloons (original illustration) -->
+      <div class="hero__art" data-parallax="cat">
+        <!-- Balloons get their own group so they can sway / parallax independently -->
+        <svg class="balloons" data-parallax="balloons" viewBox="0 0 220 260" width="220" height="260" aria-hidden="true">
+          <g class="balloon balloon--a">
+            <path class="balloon__string" d="M55 150 q6 30 -2 60" />
+            <ellipse cx="55" cy="118" rx="34" ry="40" fill="#ff8fab" />
+            <ellipse cx="45" cy="104" rx="9" ry="13" fill="#ffd0dd" opacity="0.8" />
+            <path d="M50 156 l5 8 l5 -8 z" fill="#ff8fab" />
+          </g>
+          <g class="balloon balloon--b">
+            <path class="balloon__string" d="M120 130 q-6 34 4 70" />
+            <ellipse cx="120" cy="92" rx="36" ry="43" fill="#9bd1ff" />
+            <ellipse cx="109" cy="76" rx="10" ry="14" fill="#d6ecff" opacity="0.85" />
+            <path d="M115 132 l5 8 l5 -8 z" fill="#9bd1ff" />
+          </g>
+          <g class="balloon balloon--c">
+            <path class="balloon__string" d="M178 152 q8 28 0 56" />
+            <ellipse cx="178" cy="120" rx="31" ry="37" fill="#ffe08a" />
+            <ellipse cx="169" cy="107" rx="8" ry="12" fill="#fff1c2" opacity="0.85" />
+            <path d="M173 154 l5 8 l5 -8 z" fill="#ffe08a" />
+          </g>
+        </svg>
+
+        <svg class="pusheen pusheen--hero" viewBox="0 0 260 200" width="260" height="200" role="img" aria-labelledby="heroCatTitle">
+          <title id="heroCatTitle">Pusheen holding a bunch of balloons</title>
+          <use href="#pusheen-base" />
+          <!-- little raised paw holding the strings -->
+          <ellipse cx="150" cy="120" rx="14" ry="10" fill="#b9c0c9" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>scroll</span>
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= MEET PUSHEEN ================= -->
+    <section class="meet" id="meet">
+      <div class="section-head">
+        <h2 class="section-title">Meet Pusheen</h2>
+        <p class="section-sub">One cat, many moods. Here are a few of our favourites.</p>
+      </div>
+
+      <ul class="personas">
+        <li class="persona" data-reveal data-reveal-from="left">
+          <div class="persona__art">
+            <svg class="pusheen" viewBox="0 0 260 200" width="220" height="170" role="img" aria-labelledby="pizzaTitle">
+              <title id="pizzaTitle">Pusheen eating a slice of pizza</title>
+              <use href="#pusheen-base" />
+              <!-- pizza slice -->
+              <g transform="translate(150 96)">
+                <path d="M0 0 L46 -16 L40 22 Z" fill="#ffce5c" stroke="#e9a93a" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="20" cy="-2" r="3.5" fill="#e3553b"/>
+                <circle cx="30" cy="6" r="3.5" fill="#e3553b"/>
+                <circle cx="14" cy="9" r="3" fill="#e3553b"/>
+              </g>
+            </svg>
+          </div>
+          <h3 class="persona__name">Pizza Pusheen</h3>
+          <p class="persona__desc">Will absolutely share. (Will not actually share.)</p>
+        </li>
+
+        <li class="persona" data-reveal data-reveal-from="up">
+          <div class="persona__art">
+            <svg class="pusheen pusheen--sleep" viewBox="0 0 260 200" width="220" height="170" role="img" aria-labelledby="sleepTitle">
+              <title id="sleepTitle">Sleeping Pusheen</title>
+              <use href="#pusheen-base" />
+              <!-- closed sleepy eyes override -->
+              <path d="M96 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M146 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
+              <text class="zsmall" x="186" y="70">z</text>
+            </svg>
+          </div>
+          <h3 class="persona__name">Sleepy Pusheen</h3>
+          <p class="persona__desc">Professional napper. Currently off the clock.</p>
+        </li>
+
+        <li class="persona" data-reveal data-reveal-from="right">
+          <div class="persona__art">
+            <svg class="pusheen" viewBox="0 0 260 200" width="220" height="170" role="img" aria-labelledby="detectiveTitle">
+              <title id="detectiveTitle">Detective Pusheen with a magnifying glass</title>
+              <use href="#pusheen-base" />
+              <!-- detective hat -->
+              <g transform="translate(96 44)">
+                <ellipse cx="34" cy="14" rx="44" ry="9" fill="#9a6b46"/>
+                <path d="M8 14 q26 -26 52 0 Z" fill="#b07e54"/>
+              </g>
+              <!-- magnifying glass -->
+              <g transform="translate(150 104)" stroke="#5b6470" stroke-width="4" fill="none">
+                <circle cx="20" cy="0" r="14" fill="rgba(155,209,255,.35)"/>
+                <line x1="31" y1="11" x2="44" y2="24" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <h3 class="persona__name">Detective Pusheen</h3>
+          <p class="persona__desc">On the case of the missing snacks. (It was him.)</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= MERCH ================= -->
+    <section class="merch" id="merch">
+      <div class="section-head">
+        <h2 class="section-title">Take Pusheen home</h2>
+        <p class="section-sub">A little floof for every shelf, desk and pocket.</p>
+      </div>
+
+      <div class="cards">
+        <!-- Card: Plushie -->
+        <article class="card" data-reveal data-reveal-from="up">
+          <div class="card__media">
+            <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen plushie">
+              <ellipse cx="100" cy="92" rx="78" ry="58" fill="#c7ced6"/>
+              <ellipse cx="100" cy="100" rx="60" ry="40" fill="#dde2e8"/>
+              <circle cx="80" cy="80" r="4.5" fill="#3a3f47"/>
+              <circle cx="120" cy="80" r="4.5" fill="#3a3f47"/>
+              <path d="M96 90 q4 4 8 0" fill="none" stroke="#3a3f47" stroke-width="3" stroke-linecap="round"/>
+              <path d="M44 50 l14 -18 l10 20 z" fill="#c7ced6"/>
+              <path d="M156 50 l-14 -18 l-10 20 z" fill="#c7ced6"/>
+              <line x1="60" y1="84" x2="42" y2="80" stroke="#9aa2ad" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="140" y1="84" x2="158" y2="80" stroke="#9aa2ad" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Squishy Plushie</h3>
+            <p class="card__price">$24</p>
+            <div class="buy">
+              <a class="btn btn--buy" href="#">Buy Now</a>
+              <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card: Mug -->
+        <article class="card" data-reveal data-reveal-from="up">
+          <div class="card__media">
+            <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen mug">
+              <rect x="52" y="46" width="78" height="78" rx="14" fill="#dde2e8"/>
+              <path d="M130 64 h16 a16 16 0 0 1 0 40 h-16" fill="none" stroke="#c7ced6" stroke-width="10"/>
+              <ellipse cx="91" cy="92" rx="26" ry="20" fill="#c7ced6"/>
+              <circle cx="82" cy="86" r="3.5" fill="#3a3f47"/>
+              <circle cx="100" cy="86" r="3.5" fill="#3a3f47"/>
+              <path d="M88 94 q3 3 6 0" fill="none" stroke="#3a3f47" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Floof Mug</h3>
+            <p class="card__price">$16</p>
+            <div class="buy">
+              <a class="btn btn--buy" href="#">Buy Now</a>
+              <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card: Notebook -->
+        <article class="card" data-reveal data-reveal-from="up">
+          <div class="card__media">
+            <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen notebook">
+              <rect x="58" y="34" width="86" height="104" rx="10" fill="#9bd1ff"/>
+              <rect x="58" y="34" width="16" height="104" rx="6" fill="#7bbef2"/>
+              <ellipse cx="106" cy="86" rx="24" ry="18" fill="#dde2e8"/>
+              <circle cx="98" cy="82" r="3.2" fill="#3a3f47"/>
+              <circle cx="114" cy="82" r="3.2" fill="#3a3f47"/>
+              <path d="M103 90 q3 3 6 0" fill="none" stroke="#3a3f47" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Idea Notebook</h3>
+            <p class="card__price">$12</p>
+            <div class="buy">
+              <a class="btn btn--buy" href="#">Buy Now</a>
+              <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card: Sticker pack -->
+        <article class="card" data-reveal data-reveal-from="up">
+          <div class="card__media">
+            <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen sticker pack">
+              <rect x="40" y="48" width="56" height="56" rx="12" fill="#ffe08a" transform="rotate(-8 68 76)"/>
+              <rect x="96" y="54" width="56" height="56" rx="12" fill="#ff8fab" transform="rotate(7 124 82)"/>
+              <ellipse cx="120" cy="84" rx="18" ry="14" fill="#dde2e8" transform="rotate(7 120 84)"/>
+              <circle cx="114" cy="80" r="2.8" fill="#3a3f47"/>
+              <circle cx="126" cy="80" r="2.8" fill="#3a3f47"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Sticker Pack</h3>
+            <p class="card__price">$8</p>
+            <div class="buy">
+              <a class="btn btn--buy" href="#">Buy Now</a>
+              <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="end" id="end">
+    <div class="end__scene">
+      <div class="zzz" aria-hidden="true">
+        <span class="z z--1">z</span>
+        <span class="z z--2">z</span>
+        <span class="z z--3">z</span>
+      </div>
+      <svg class="pusheen pusheen--sleep" viewBox="0 0 260 200" width="240" height="184" role="img" aria-labelledby="footerSleep">
+        <title id="footerSleep">Pusheen sleeping</title>
+        <use href="#pusheen-base" />
+        <path d="M96 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M146 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="end__text">The end. Pusheen is napping now. 🐾</p>
+    <p class="end__fine">An original, unofficial fan tribute. “Pusheen” artwork here is hand-drawn for this demo.</p>
+  </footer>
+
+  <!-- ============ Reusable SVG symbols ============ -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- A fluffy cloud -->
+      <g id="cloud">
+        <path d="M40 70 a30 30 0 0 1 4 -58 a34 34 0 0 1 64 -6 a28 28 0 0 1 50 18 a26 26 0 0 1 -6 52 Z" fill="#ffffff"/>
+      </g>
+
+      <!-- Cat paw -->
+      <g id="paw">
+        <ellipse cx="20" cy="26" rx="11" ry="9" fill="#c7ced6"/>
+        <circle cx="9" cy="14" r="4" fill="#c7ced6"/>
+        <circle cx="20" cy="10" r="4.2" fill="#c7ced6"/>
+        <circle cx="31" cy="14" r="4" fill="#c7ced6"/>
+        <ellipse cx="20" cy="27" rx="5" ry="4" fill="#ffb0c1"/>
+      </g>
+
+      <!-- Base Pusheen body: a chubby gray tabby. Reused everywhere. -->
+      <g id="pusheen-base">
+        <!-- tail -->
+        <path d="M214 138 q34 -2 30 -30 q-2 -14 -16 -14" fill="none" stroke="#c7ced6" stroke-width="14" stroke-linecap="round"/>
+        <!-- body -->
+        <ellipse cx="130" cy="120" rx="92" ry="62" fill="#c7ced6"/>
+        <ellipse cx="130" cy="128" rx="74" ry="48" fill="#dde2e8"/>
+        <!-- stripes on head/back -->
+        <path d="M104 64 l0 -16 M130 60 l0 -18 M156 64 l0 -16" stroke="#a7afba" stroke-width="6" stroke-linecap="round"/>
+        <!-- ears -->
+        <path d="M86 70 l8 -26 l20 18 z" fill="#c7ced6"/>
+        <path d="M174 70 l-8 -26 l-20 18 z" fill="#c7ced6"/>
+        <!-- eyes -->
+        <circle cx="105" cy="92" r="5" fill="#3a3f47"/>
+        <circle cx="155" cy="92" r="5" fill="#3a3f47"/>
+        <!-- blush -->
+        <ellipse cx="92" cy="104" rx="8" ry="5" fill="#ffc2cf" opacity="0.8"/>
+        <ellipse cx="168" cy="104" rx="8" ry="5" fill="#ffc2cf" opacity="0.8"/>
+        <!-- nose + mouth -->
+        <path d="M127 100 l6 0 l-3 4 z" fill="#8a929d"/>
+        <path d="M122 108 q8 6 16 0" fill="none" stroke="#3a3f47" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- whiskers -->
+        <path d="M70 92 l22 4 M70 104 l22 0 M190 92 l-22 4 M190 104 l-22 0" stroke="#aab2bc" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- little feet -->
+        <ellipse cx="100" cy="178" rx="16" ry="9" fill="#c7ced6"/>
+        <ellipse cx="160" cy="178" rx="16" ry="9" fill="#c7ced6"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- GSAP + ScrollTrigger (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

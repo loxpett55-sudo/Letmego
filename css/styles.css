@@ -1,0 +1,349 @@
+/* ============================================================
+   Pusheen promo — single stylesheet
+   Motion rule: animate only transform & opacity for 60fps.
+   ============================================================ */
+
+:root {
+  --ink: #3a3f47;
+  --ink-soft: #5b6470;
+  --cat: #c7ced6;
+  --cat-light: #dde2e8;
+  --pink: #ff8fab;
+  --blue: #9bd1ff;
+  --yellow: #ffe08a;
+  --white: #ffffff;
+
+  /* These two are tweened by GSAP to shift the "meet" background */
+  --bg-a: #ffe6f0;
+  --bg-b: #e7f3ff;
+
+  --shadow-soft: 0 10px 30px rgba(91, 100, 112, 0.18);
+  --shadow-deep: 0 26px 60px rgba(91, 100, 112, 0.30);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --maxw: 1120px;
+
+  --font-head: "Baloo 2", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #fff7fb;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.05; }
+p { margin: 0; }
+img, svg { display: block; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out-soft);
+}
+.skip-link:focus { top: 1rem; }
+
+.svg-defs { position: absolute; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --pad-y: 0.85rem;
+  display: inline-block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  text-decoration: none;
+  padding: var(--pad-y) 1.6rem;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft);
+  will-change: transform;
+}
+.btn:hover,
+.btn:focus-visible { transform: translateY(-3px) scale(1.03); box-shadow: var(--shadow-deep); }
+.btn:active { transform: translateY(-1px) scale(0.99); }
+.btn--primary { background: var(--pink); color: #fff; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  background:
+    radial-gradient(120% 80% at 50% -10%, #d8efff 0%, transparent 60%),
+    linear-gradient(180deg, #cfeafe 0%, #ffe6f3 100%);
+  overflow: hidden;
+}
+
+.hero__clouds { position: absolute; inset: 0; pointer-events: none; }
+.cloud { position: absolute; opacity: 0.9; filter: drop-shadow(0 10px 18px rgba(120,150,180,.18)); }
+.cloud--1 { top: 12%; left: 6%; }
+.cloud--2 { top: 26%; right: 10%; }
+.cloud--3 { top: 58%; left: 12%; }
+.cloud--4 { top: 70%; right: 18%; }
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  width: min(100%, var(--maxw));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+.hero__title { font-size: clamp(3rem, 10vw, 6.5rem); font-weight: 800; letter-spacing: -0.02em; }
+.hero__dot { color: var(--pink); }
+.hero__lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  max-width: 30ch;
+  margin: 1rem 0 1.8rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.hero__art { position: relative; justify-self: center; }
+
+/* Cat floats; balloons sway on their own rhythm => independent motion */
+.pusheen--hero {
+  animation: float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+.balloons {
+  position: absolute;
+  left: 50%;
+  bottom: 78%;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: sway 6s ease-in-out infinite;
+  will-change: transform;
+}
+.balloon__string { fill: none; stroke: #b9c0c9; stroke-width: 2; }
+.balloon--a { animation: bob 3.4s ease-in-out infinite; }
+.balloon--b { animation: bob 4.2s ease-in-out infinite 0.3s; }
+.balloon--c { animation: bob 3.8s ease-in-out infinite 0.6s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+@keyframes sway {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+  50%      { transform: translateX(-50%) rotate(3deg); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  animation: cueBounce 1.8s ease-in-out infinite;
+}
+@keyframes cueBounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, 8px); }
+}
+
+/* ============================================================
+   MEET PUSHEEN
+   ============================================================ */
+.meet {
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+  /* background driven by --bg-a / --bg-b, scrubbed by GSAP */
+  background: linear-gradient(160deg, var(--bg-a), var(--bg-b));
+}
+
+.section-head { text-align: center; max-width: 60ch; margin: 0 auto clamp(2.5rem, 6vw, 4rem); }
+.section-title { font-size: clamp(2rem, 5vw, 3.4rem); }
+.section-sub { margin-top: 0.8rem; color: var(--ink-soft); font-size: 1.1rem; }
+
+.personas {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: min(100%, var(--maxw));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.persona {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  border-radius: 28px;
+  padding: 1.8rem 1.4rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.persona__art { display: grid; place-items: center; min-height: 180px; }
+.persona__art .pusheen { animation: float 5s ease-in-out infinite; will-change: transform; }
+.persona:nth-child(2) .pusheen { animation-duration: 6s; }
+.persona:nth-child(3) .pusheen { animation-duration: 5.5s; }
+.persona__name { font-size: 1.5rem; margin-top: 0.4rem; }
+.persona__desc { color: var(--ink-soft); margin-top: 0.5rem; line-height: 1.55; }
+.zsmall { font-family: var(--font-head); font-weight: 800; fill: var(--ink-soft); font-size: 22px; }
+
+/* ============================================================
+   MERCH
+   ============================================================ */
+.merch {
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+  background: linear-gradient(180deg, #fff7fb 0%, #f1f7ff 100%);
+}
+.cards {
+  width: min(100%, var(--maxw));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+}
+.card {
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft);
+  will-change: transform;
+}
+.card:hover { transform: translateY(-12px); box-shadow: var(--shadow-deep); }
+.card__media {
+  display: grid;
+  place-items: center;
+  padding: 1.6rem 1rem 0.5rem;
+  background: radial-gradient(80% 80% at 50% 30%, #fef4f8, transparent);
+}
+.card__img { transition: transform 0.35s var(--ease-out-soft); will-change: transform; }
+.card:hover .card__img { transform: scale(1.08) rotate(-1.5deg); }
+.card__body { padding: 0.6rem 1.3rem 1.6rem; text-align: center; }
+.card__name { font-size: 1.3rem; }
+.card__price { color: var(--pink); font-weight: 800; font-family: var(--font-head); margin: 0.25rem 0 1rem; }
+
+/* Buy button + reaching paw */
+.buy { position: relative; display: inline-flex; align-items: center; }
+.btn--buy { background: var(--blue); color: #fff; }
+.paw {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  /* hidden behind the button, ready to reach out */
+  transform: translate(-130%, -50%) rotate(-25deg);
+  opacity: 0;
+  transition: transform 0.35s var(--ease-out-soft), opacity 0.25s var(--ease-out-soft);
+  pointer-events: none;
+  z-index: -1;
+}
+.buy:hover .paw,
+.btn--buy:focus-visible + .paw {
+  transform: translate(50%, -50%) rotate(8deg);
+  opacity: 1;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.end {
+  position: relative;
+  padding: clamp(4rem, 10vw, 7rem) 1.5rem clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  background: linear-gradient(180deg, #2b2f5a 0%, #1c1f3d 100%);
+  color: #eef0ff;
+  overflow: hidden;
+}
+.end__scene { position: relative; display: inline-grid; place-items: center; margin-bottom: 1.5rem; }
+.end__scene .pusheen--sleep { animation: float 5.5s ease-in-out infinite; will-change: transform; }
+
+.zzz {
+  position: absolute;
+  left: 64%;
+  bottom: 62%;
+  font-family: var(--font-head);
+  font-weight: 800;
+  color: #cfe0ff;
+}
+.z { position: absolute; opacity: 0; will-change: transform, opacity; }
+.z--1 { font-size: 1.4rem; animation: zzz 3.2s ease-in-out infinite; }
+.z--2 { font-size: 1.9rem; animation: zzz 3.2s ease-in-out infinite 1.05s; }
+.z--3 { font-size: 2.5rem; animation: zzz 3.2s ease-in-out infinite 2.1s; }
+
+@keyframes zzz {
+  0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(26px, -90px) scale(1.2); opacity: 0; }
+}
+
+.end__text { font-family: var(--font-head); font-size: 1.4rem; }
+.end__fine { margin-top: 0.8rem; font-size: 0.82rem; color: #9aa0d6; }
+
+/* ============================================================
+   Reveal (JS adds .is-in; here is the resting/hidden state)
+   ============================================================ */
+[data-reveal] { opacity: 0; }
+.no-gsap [data-reveal] { opacity: 1; }  /* fail-safe if GSAP is blocked */
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 860px) {
+  .hero__inner { grid-template-columns: 1fr; text-align: center; }
+  .hero__copy { order: 2; }
+  .hero__art { order: 1; }
+  .hero__lede { margin-inline: auto; }
+  .personas { grid-template-columns: 1fr; max-width: 420px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; }
+}
+
+/* ============================================================
+   Reduced motion: stop the continuous loops & let content rest
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
