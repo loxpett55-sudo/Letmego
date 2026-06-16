@@ -1,0 +1,465 @@
+/* ============================================================
+   Pusheen promo — single stylesheet
+   Style: Claymorphism (soft 3D, chunky, pastel) per ui-ux-pro-max.
+   Architecture: a pinned "stage" hosts a Three.js Pusheen behind
+   absolutely-positioned text panels driven by one GSAP ScrollTrigger
+   timeline (see js/scene.js). All panel content is real, semantic
+   HTML, so it stays crawlable and degrades to an ordinary stacked
+   page whenever JS, WebGL, GSAP, or prefers-reduced-motion say no.
+   Motion rule: animate only transform & opacity for 60fps.
+   ============================================================ */
+
+:root {
+  /* ---- Semantic color tokens (clay pastels) ---- */
+  --bg: #f4f1fa;                 /* lavender-white, never pure white */
+  --surface: #ffffff;
+  --ink: #332f3a;                /* text primary  (>= 4.5:1 on surfaces) */
+  --ink-soft: #635f69;           /* text muted */
+  --primary: #ff8fb1;            /* hot-pastel pink — main brand */
+  --on-primary: #5a2336;
+  --secondary: #b79ced;          /* lilac */
+  --blue: #a9d7ff;
+  --mint: #a8ebc8;
+  --yellow: #ffd98a;
+  --cat: #c7ced6;
+  --cat-light: #dde2e8;
+
+  /* ---- Clay elevation: outer drop + light top-left + inset rim ---- */
+  --clay:
+    10px 12px 28px rgba(120, 104, 160, 0.22),
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 7px rgba(255, 255, 255, 0.65),
+    inset -4px -4px 10px rgba(120, 104, 160, 0.12);
+  --clay-deep:
+    18px 24px 48px rgba(120, 104, 160, 0.30),
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 7px rgba(255, 255, 255, 0.65),
+    inset -4px -4px 10px rgba(120, 104, 160, 0.12);
+
+  --radius: 26px;
+  --radius-lg: 40px;
+  --maxw: 1140px;
+
+  /* ---- Motion tokens (unified rhythm) ---- */
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.28s;
+
+  --font-head: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 600;
+  transition: background-color 0.6s var(--ease);
+}
+
+h1, h2, h3 { font-family: var(--font-head); margin: 0; line-height: 1.05; font-weight: 700; }
+p { margin: 0; }
+img, svg { display: block; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.skip-link {
+  position: fixed;
+  left: 1rem; top: -4rem;
+  z-index: 200;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease);
+}
+.skip-link:focus { top: 1rem; }
+
+.svg-defs { position: absolute; }
+
+/* Shared clay surface */
+.clay {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--clay);
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--on-primary);
+  background: var(--primary);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+  box-shadow: 4px 5px 12px rgba(255, 143, 177, 0.4), inset -2px -2px 5px rgba(180, 60, 110, 0.18);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;                 /* touch target */
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.85rem 1.7rem;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 6px 7px 16px rgba(120,104,160,.22), -4px -4px 10px rgba(255,255,255,.9), inset -3px -3px 7px rgba(120,104,160,.10), inset 3px 3px 6px rgba(255,255,255,.6);
+  transition: transform var(--dur) var(--bounce), box-shadow var(--dur) var(--ease);
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); }
+.btn:active { transform: translateY(1px) scale(0.96); }   /* clay squish */
+.btn:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.btn--primary { background: var(--primary); color: var(--on-primary); }
+.btn--ghost { background: transparent; box-shadow: none; border: 3px solid var(--surface); }
+.btn--ghost:hover { background: var(--surface); }
+
+/* ---------- Scroll progress ---------- */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 5px;
+  z-index: 250; background: rgba(183,156,237,.18);
+}
+.progress__bar {
+  display: block; height: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--blue));
+  will-change: transform;
+}
+
+/* ---------- Navbar ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 220;
+  display: flex; align-items: center; gap: 1rem;
+  width: min(100%, var(--maxw));
+  margin: 0 auto;
+  padding: 0.7rem clamp(1rem, 4vw, 2rem);
+  margin-top: 8px;
+}
+.nav__brand {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-head); font-weight: 700; font-size: 1.3rem;
+  color: var(--ink); text-decoration: none;
+}
+.nav__mark { animation: float 5s ease-in-out infinite; }
+.nav__links {
+  display: flex; gap: 0.4rem; margin-left: auto;
+}
+.nav__links a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem; border-radius: 999px;
+  color: var(--ink-soft); text-decoration: none; font-weight: 700;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--bounce);
+}
+.nav__links a:hover { color: var(--ink); background: var(--surface); transform: translateY(-2px); }
+.nav__cta { margin-left: 0.4rem; padding: 0.6rem 1.2rem; min-height: 44px; }
+
+/* ============================================================
+   MARQUEE RIBBON — stays in normal flow above the pinned stage
+   ============================================================ */
+.marquee {
+  position: relative; z-index: 10;
+  overflow: hidden; white-space: nowrap;
+  background: var(--secondary); color: #fff;
+  padding: 0.7rem 0; transform: rotate(-1.4deg) scale(1.04);
+  box-shadow: var(--clay);
+}
+.marquee__track { display: inline-flex; animation: marquee 22s linear infinite; }
+.marquee__track span { font-family: var(--font-head); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.02em; }
+@keyframes marquee { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+
+/* ============================================================
+   THE STAGE
+   Baseline (no fx-active): an ordinary wrapper, panels stack and
+   scroll normally — fully accessible/SEO-visible with zero JS.
+   Enhanced (.fx-active): pinned 100vh viewport; ScrollTrigger
+   (js/scene.js) takes over panel opacity/position every scroll tick.
+   ============================================================ */
+.stage { position: relative; }
+.stage__canvas { display: none; }
+.stage__panels { position: relative; }
+
+.fx-active .stage { height: 100vh; overflow: hidden; }
+.fx-active .stage__canvas { display: block; position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+.fx-active .stage__panels { position: absolute; inset: 0; z-index: 1; }
+
+.preloader {
+  display: none;
+}
+.fx-active .preloader {
+  display: grid; place-items: center; gap: 0.6rem;
+  position: absolute; inset: 0; z-index: 5;
+  background: var(--bg);
+  font-family: var(--font-head); color: var(--ink-soft);
+  transition: opacity 0.45s var(--ease);
+}
+.preloader__mark { animation: float 1.4s ease-in-out infinite; }
+.preloader.is-done { opacity: 0; pointer-events: none; }
+
+/* ---------- Panel scaffolding ---------- */
+.panel { position: relative; }
+.fx-active .panel {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
+.panel__inner { width: min(100%, var(--maxw)); margin: 0 auto; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.panel--hero { min-height: 92dvh; display: grid; place-items: center; padding: clamp(1.5rem, 4vw, 4rem); overflow: hidden; }
+.fx-active .panel--hero { min-height: 0; }
+
+.blobs { position: absolute; inset: 0; pointer-events: none; z-index: 0; filter: blur(2px); }
+.blob { position: absolute; border-radius: 50%; opacity: 0.55; }
+.blob--pink { width: 42vmin; height: 42vmin; background: radial-gradient(circle at 35% 30%, #ffd0e2, #ff8fb1); top: -8%; left: -6%; animation: drift1 16s ease-in-out infinite; }
+.blob--blue { width: 36vmin; height: 36vmin; background: radial-gradient(circle at 35% 30%, #d6ecff, #a9d7ff); bottom: -10%; right: -4%; animation: drift2 19s ease-in-out infinite; }
+.blob--mint { width: 28vmin; height: 28vmin; background: radial-gradient(circle at 35% 30%, #d4f7e5, #a8ebc8); top: 50%; left: 8%; animation: drift3 22s ease-in-out infinite; }
+
+@keyframes drift1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(30px,40px) scale(1.08)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-36px,-28px) scale(1.1)} }
+@keyframes drift3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(24px,-34px) scale(1.06)} }
+
+.hero__clouds { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.cloud { position: absolute; opacity: 0.92; filter: drop-shadow(0 10px 18px rgba(120,150,180,.18)); }
+.cloud--1 { top: 12%; left: 6%; }
+.cloud--2 { top: 22%; right: 9%; }
+.cloud--3 { top: 60%; left: 11%; }
+.cloud--4 { top: 70%; right: 16%; }
+
+.hero__copy { position: relative; z-index: 2; text-align: center; max-width: 46ch; margin: 0 auto; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.22em;
+  font-weight: 800; color: var(--secondary);
+  margin-bottom: 0.5rem; font-size: 0.95rem;
+}
+.hero__title { font-size: clamp(3.2rem, 11vw, 7rem); font-weight: 700; letter-spacing: -0.01em; }
+.hero__dot { color: var(--primary); }
+.hero__lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  max-width: 32ch; margin: 1rem auto 1.8rem;
+  color: var(--ink-soft); line-height: 1.6; font-weight: 600;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+
+/* Balloons float above the 3D Pusheen as a 2D accent layer */
+.balloons-layer { position: absolute; left: 50%; bottom: 64%; z-index: 1; }
+.balloons {
+  transform: translateX(-50%); transform-origin: 50% 100%;
+  animation: sway 6s ease-in-out infinite;
+}
+.balloon__string { fill: none; stroke: #b9c0c9; stroke-width: 2; }
+.balloon--a { animation: bob 3.4s ease-in-out infinite; }
+.balloon--b { animation: bob 4.2s ease-in-out infinite 0.3s; }
+.balloon--c { animation: bob 3.8s ease-in-out infinite 0.6s; }
+
+@keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-16px);} }
+@keyframes sway  { 0%,100%{ transform: translateX(-50%) rotate(-3deg);} 50%{ transform: translateX(-50%) rotate(3deg);} }
+@keyframes bob   { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-7px);} }
+
+.scroll-cue {
+  position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 3;
+  display: grid; justify-items: center; gap: 0.2rem;
+  color: var(--ink-soft); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+  animation: cueBounce 1.8s ease-in-out infinite;
+}
+.fx-active .scroll-cue { display: none; }
+@keyframes cueBounce { 0%,100%{ transform: translate(-50%,0);} 50%{ transform: translate(-50%,8px);} }
+
+/* ============================================================
+   Section scaffolding
+   ============================================================ */
+.section-head { text-align: center; max-width: 60ch; margin: 0 auto clamp(1.2rem, 3vw, 2rem); }
+.section-title { font-size: clamp(1.8rem, 4.4vw, 3.2rem); }
+.section-sub { margin-top: 0.6rem; color: var(--ink-soft); font-size: 1.05rem; font-weight: 600; }
+
+/* ---------- MEET ---------- */
+.panel--meet { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); }
+.personas {
+  width: min(100%, var(--maxw)); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+}
+.persona { padding: 1.4rem 1.2rem 1.6rem; text-align: center; }
+.persona__name { font-size: 1.3rem; }
+.persona__desc { color: var(--ink-soft); margin-top: 0.4rem; line-height: 1.5; font-weight: 600; font-size: 0.95rem; }
+
+/* ---------- FUN FACTS ---------- */
+.panel--facts { padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem); }
+.facts__grid {
+  width: min(100%, var(--maxw)); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.8rem, 2vw, 1.4rem);
+}
+.fact { padding: 1.3rem 0.9rem; text-align: center; }
+.fact__num {
+  display: block; font-family: var(--font-head); font-weight: 700;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem); color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.fact__label { color: var(--ink-soft); font-weight: 700; font-size: 0.85rem; }
+
+/* ---------- MERCH ---------- */
+.panel--merch { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); }
+.cards {
+  width: min(100%, var(--maxw)); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.9rem, 2vw, 1.4rem);
+}
+.card { position: relative; overflow: hidden; transition: transform var(--dur) var(--bounce), box-shadow var(--dur) var(--ease); }
+.card:hover { transform: translateY(-10px) rotate(-0.6deg); box-shadow: var(--clay-deep); }
+.card__tag {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  font-family: var(--font-head); font-weight: 600; font-size: 0.72rem;
+  background: var(--yellow); color: #6b4f12;
+  padding: 0.22rem 0.6rem; border-radius: 999px;
+  box-shadow: 3px 3px 8px rgba(120,104,160,.2);
+}
+.card__tag--new { background: var(--mint); color: #1c5e3c; }
+.card__body { padding: 1.4rem 1.1rem 1.4rem; text-align: center; }
+.card__name { font-size: 1.1rem; }
+.card__price { color: var(--primary); font-weight: 800; font-family: var(--font-head); margin: 0.2rem 0 0.8rem; font-size: 1.05rem; }
+
+/* Buy button + reaching paw + heart spawn anchor */
+.buy { position: relative; display: inline-flex; align-items: center; }
+.btn--buy { background: var(--blue); color: #173a52; }
+.btn--buy.is-added { background: var(--mint); color: #1c5e3c; }   /* confirmation, no motion needed */
+.paw {
+  position: absolute; right: -8px; top: 50%;
+  transform: translate(-130%, -50%) rotate(-25deg); opacity: 0;
+  transition: transform 0.35s var(--bounce), opacity 0.25s var(--ease);
+  pointer-events: none; z-index: -1;
+}
+.buy:hover .paw, .btn--buy:focus-visible + .paw { transform: translate(50%, -50%) rotate(8deg); opacity: 1; }
+
+/* Floating hearts (spawned by JS on Buy) */
+.heart-fx { position: fixed; z-index: 240; pointer-events: none; will-change: transform, opacity; }
+
+/* ---------- FAN LOVE ---------- */
+.panel--love { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); }
+.quotes { width: min(100%, var(--maxw)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.9rem, 2vw, 1.4rem); }
+.quote { padding: 1.3rem 1.2rem; display: grid; gap: 0.7rem; transition: transform var(--dur) var(--bounce); }
+.quote:hover { transform: translateY(-6px) rotate(0.5deg); }
+.quote__stars { display: inline-flex; gap: 2px; }
+.quote__text { font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+.quote__who { display: flex; align-items: center; gap: 0.6rem; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.25; }
+.quote__who strong { color: var(--ink); }
+.avatar {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border-radius: 50%; background: var(--a, #ffd0dd); color: var(--ink);
+  font-family: var(--font-head); font-weight: 700;
+  box-shadow: inset -2px -2px 5px rgba(120,104,160,.18), 3px 3px 8px rgba(120,104,160,.18);
+}
+
+/* ---------- JOIN / NEWSLETTER ---------- */
+.panel--join { padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 4rem); }
+.join__card {
+  width: min(100%, 620px); margin: 0 auto; text-align: center;
+  padding: clamp(1.6rem, 4vw, 2.6rem); position: relative;
+  background: linear-gradient(160deg, #fff, #fdf4ff);
+}
+.join__form { margin-top: 1.3rem; display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+.field { text-align: left; flex: 1 1 260px; max-width: 340px; }
+.field__label { display: block; font-weight: 800; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--ink); }
+.field__input {
+  width: 100%; min-height: 50px; padding: 0.8rem 1rem;
+  font: inherit; font-weight: 600; color: var(--ink);
+  background: var(--bg); border: 3px solid transparent; border-radius: 16px;
+  box-shadow: inset 3px 3px 7px rgba(120,104,160,.16), inset -3px -3px 7px rgba(255,255,255,.8);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.field__input::placeholder { color: #a59db0; }
+.field__input:focus-visible { outline: none; border-color: var(--secondary); }
+.field__input[aria-invalid="true"] { border-color: #e25081; }
+.field__msg { min-height: 1.2em; margin-top: 0.35rem; font-size: 0.85rem; font-weight: 700; }
+.field__msg[data-state="error"] { color: #c2335f; }
+.field__msg[data-state="ok"] { color: #1c8a55; }
+.join__submit { align-self: flex-start; margin-top: 1.4rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.panel--end {
+  text-align: center;
+  padding: clamp(3rem, 7vw, 5rem) 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+  color: #eef0ff;
+}
+.zzz { position: relative; height: 2.6rem; font-family: var(--font-head); font-weight: 700; color: #cfe0ff; }
+.z { position: absolute; left: 50%; bottom: 0; opacity: 0; }
+.z--1 { font-size: 1.4rem; animation: zzz 3.2s ease-in-out infinite; }
+.z--2 { font-size: 1.9rem; animation: zzz 3.2s ease-in-out infinite 1.05s; }
+.z--3 { font-size: 2.5rem; animation: zzz 3.2s ease-in-out infinite 2.1s; }
+@keyframes zzz {
+  0%   { transform: translate(0,0) scale(0.6); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(26px,-90px) scale(1.2); opacity: 0; }
+}
+.end__text { font-family: var(--font-head); font-size: 1.3rem; margin-top: 0.6rem; }
+.end__links { display: flex; gap: 1.1rem; justify-content: center; margin: 1rem 0 0.4rem; flex-wrap: wrap; }
+.end__links a { color: #c9cdfb; text-decoration: none; font-weight: 700; }
+.end__links a:hover { color: #fff; text-decoration: underline; }
+.end__fine { margin-top: 0.8rem; font-size: 0.82rem; color: #9aa0d6; }
+
+/* Outside the 3D experience the footer needs its own dark backdrop;
+   inside it, the scroll-driven body background already supplies one. */
+.panel--end { background: linear-gradient(180deg, #3a2f5a 0%, #241d3d 100%); }
+.fx-active .panel--end { background: transparent; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .nav__links { display: none; }
+  .personas { grid-template-columns: 1fr; max-width: 420px; }
+  .quotes { grid-template-columns: 1fr; max-width: 460px; }
+  .facts__grid { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; }
+  .nav__cta { display: none; }
+  .join__form { flex-direction: column; align-items: stretch; }
+  .field { max-width: none; }
+  .join__submit { align-self: stretch; }
+}
+
+/* ============================================================
+   Reduced motion: stop loops, drop the pinned 3D experience
+   entirely and let every panel rest in normal, visible flow.
+   (js/scene.js already refuses to start in this case — this is
+   the CSS-side safety net.)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .progress { display: none; }
+  .preloader { display: none !important; }
+  .fx-active .stage { height: auto; overflow: visible; }
+  .fx-active .stage__canvas { display: none; }
+  .fx-active .stage__panels { position: relative; inset: auto; }
+  .fx-active .panel {
+    position: relative; inset: auto;
+    opacity: 1 !important; pointer-events: auto !important;
+    transform: none !important;
+  }
+}
