@@ -1,13 +1,14 @@
 /* ============================================================
    Pusheen promo — GSAP motion logic
    - Scroll progress bar
-   - Hero mouse-move parallax (clouds / cat / balloons at different speeds)
-   - Cat eyes follow the cursor
-   - ScrollTrigger spring reveals for sections, cards & quotes
-   - Scrubbed gradient color shift on the "Meet" section
-   - Count-up stats on scroll
+   - Hero mouse-move parallax (clouds / balloons at different speeds)
+   - Count-up stats once the facts panel comes into view
    - Floating hearts on "Buy Now"
    - Newsletter form: inline validation + success feedback
+   The pinned 3D scrollytelling experience itself (panel crossfade,
+   background color, the Three.js Pusheen) lives in js/scene.js and
+   only switches on once it confirms GSAP + WebGL + motion are all
+   available — this file works identically with or without it.
    Performance: only transform / opacity are animated.
    ============================================================ */
 (function () {
@@ -42,20 +43,17 @@
   }
 
   /* ---------------------------------------------------------
-     1. Hero mouse-move parallax + eye tracking
-        Different magnitudes => layered depth.
+     1. Hero mouse-move parallax (clouds / balloons)
      --------------------------------------------------------- */
   function initParallax() {
     if (reduceMotion || isTouch) return;
 
-    var hero = document.querySelector(".hero");
+    var hero = document.querySelector(".panel--hero");
     if (!hero) return;
 
     var layers = [
       { el: document.querySelector('[data-parallax="clouds"]'), x: 18, y: 12 },
-      { el: document.querySelector('[data-parallax="copy"]'), x: 10, y: 8 },
-      { el: document.querySelector('[data-parallax="cat"]'), x: 32, y: 22 },
-      { el: document.querySelector('[data-parallax="balloons"]'), x: 50, y: 34 }
+      { el: document.querySelector('[data-parallax="balloons"]'), x: 30, y: 20 }
     ].filter(function (l) { return l.el; });
 
     var movers = layers.map(function (l) {
@@ -66,103 +64,52 @@
       };
     });
 
-    // Eyes: move both pupils toward the cursor (small travel).
-    var pupils = gsap.utils.toArray(".eye-pupil");
-    var pupilX = pupils.map(function (p) { return gsap.quickTo(p, "x", { duration: 0.4, ease: "power3.out" }); });
-    var pupilY = pupils.map(function (p) { return gsap.quickTo(p, "y", { duration: 0.4, ease: "power3.out" }); });
-
     hero.addEventListener("mousemove", function (e) {
       var r = hero.getBoundingClientRect();
       var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;   // -1..1
       var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
       movers.forEach(function (m) { m.x(nx * m.cfg.x); m.y(ny * m.cfg.y); });
-      pupilX.forEach(function (fn) { fn(nx * 2.6); });
-      pupilY.forEach(function (fn) { fn(ny * 2.2); });
     });
 
     hero.addEventListener("mouseleave", function () {
       movers.forEach(function (m) { m.x(0); m.y(0); });
-      pupilX.forEach(function (fn) { fn(0); });
-      pupilY.forEach(function (fn) { fn(0); });
     });
   }
 
   /* ---------------------------------------------------------
-     2. Spring/overshoot reveals on scroll
-        Each element starts offset from its own direction, then
-        ScrollTrigger.batch groups siblings entering together into
-        one staggered, springy reveal (fewer triggers than 1/elem).
-     --------------------------------------------------------- */
-  function initReveals() {
-    var items = gsap.utils.toArray("[data-reveal]");
-    if (!items.length) return;
-
-    if (reduceMotion) { gsap.set(items, { autoAlpha: 1, x: 0, y: 0 }); return; }
-
-    // Hidden resting state, offset by the element's reveal direction.
-    items.forEach(function (el) {
-      var dir = el.getAttribute("data-reveal-from") || "up";
-      var vars = { autoAlpha: 0 };
-      if (dir === "left") vars.x = -80;
-      else if (dir === "right") vars.x = 80;
-      else vars.y = 80;
-      gsap.set(el, vars);
-    });
-
-    ScrollTrigger.batch(items, {
-      start: "top 86%",
-      onEnter: function (batch) {
-        gsap.to(batch, {
-          autoAlpha: 1, x: 0, y: 0,
-          duration: 0.9,
-          ease: "back.out(1.7)",        // overshoot then settle = springy
-          stagger: 0.08,                 // siblings cascade in
-          overwrite: true
-        });
-      }
-    });
-  }
-
-  /* ---------------------------------------------------------
-     3. Scrubbed gradient color shift on the "Meet" section
-     --------------------------------------------------------- */
-  function initGradientScrub() {
-    if (reduceMotion) return;
-    var meet = document.querySelector(".meet");
-    if (!meet) return;
-
-    var proxy = { a: [255, 230, 240], b: [234, 227, 255] };
-    var endA = [222, 244, 230], endB = [255, 240, 214];
-
-    function paint() {
-      meet.style.setProperty("--bg-a", "rgb(" + proxy.a.map(Math.round).join(",") + ")");
-      meet.style.setProperty("--bg-b", "rgb(" + proxy.b.map(Math.round).join(",") + ")");
-    }
-    gsap.to(proxy, {
-      a: endA, b: endB, ease: "none", onUpdate: paint,
-      scrollTrigger: { trigger: meet, start: "top bottom", end: "bottom top", scrub: 0.6 }
-    });
-  }
-
-  /* ---------------------------------------------------------
-     4. Count-up stats when the facts section enters
+     2. Count-up stats once the facts panel is on screen
+        Works the same whether the pinned 3D stage is active
+        (panels share the viewport, so this fires once at start)
+        or the baseline stacked layout is in play (fires on
+        natural scroll-into-view).
      --------------------------------------------------------- */
   function initCounters() {
     var nums = Array.prototype.slice.call(document.querySelectorAll(".fact__num"));
-    nums.forEach(function (el) {
-      var target = parseFloat(el.getAttribute("data-count")) || 0;
-      var suffix = el.getAttribute("data-suffix") || "";
+    if (!nums.length) return;
 
-      // No animation available (reduced motion or GSAP blocked): show final value.
-      if (reduceMotion || !hasGSAP) { el.textContent = format(target) + suffix; return; }
-
-      var obj = { v: 0 };
-      gsap.to(obj, {
-        v: target, duration: 1.6, ease: "power2.out",
-        onUpdate: function () { el.textContent = format(obj.v) + suffix; },
-        scrollTrigger: { trigger: el, start: "top 88%", once: true }
+    if (reduceMotion || !hasGSAP || typeof IntersectionObserver === "undefined") {
+      nums.forEach(function (el) {
+        el.textContent = format(parseFloat(el.getAttribute("data-count")) || 0) + (el.getAttribute("data-suffix") || "");
       });
-    });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        observer.unobserve(el);
+        var target = parseFloat(el.getAttribute("data-count")) || 0;
+        var suffix = el.getAttribute("data-suffix") || "";
+        var obj = { v: 0 };
+        gsap.to(obj, {
+          v: target, duration: 1.6, ease: "power2.out",
+          onUpdate: function () { el.textContent = format(obj.v) + suffix; }
+        });
+      });
+    }, { threshold: 0.4 });
+
+    nums.forEach(function (el) { observer.observe(el); });
 
     function format(n) {
       var r = Math.round(n);
@@ -171,7 +118,7 @@
   }
 
   /* ---------------------------------------------------------
-     5. "Buy Now": always confirm (works under reduced motion /
+     3. "Buy Now": always confirm (works under reduced motion /
         no GSAP); add floating hearts only when motion is allowed.
      --------------------------------------------------------- */
   function initHearts() {
@@ -236,7 +183,7 @@
   }
 
   /* ---------------------------------------------------------
-     6. Newsletter form: inline validation + success feedback
+     4. Newsletter form: inline validation + success feedback
         (validate on submit; message via aria-live region)
      --------------------------------------------------------- */
   function initForm() {
@@ -275,8 +222,6 @@
   function init() {
     initProgress();
     initParallax();
-    initReveals();
-    initGradientScrub();
     initCounters();
     initHearts();
     initForm();
