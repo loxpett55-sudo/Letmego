@@ -120,7 +120,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: var(--surface);
   box-shadow: 6px 7px 16px rgba(120,104,160,.22), -4px -4px 10px rgba(255,255,255,.9), inset -3px -3px 7px rgba(120,104,160,.10), inset 3px 3px 6px rgba(255,255,255,.6);
   transition: transform var(--dur) var(--bounce), box-shadow var(--dur) var(--ease);
-  will-change: transform;
 }
 .btn:hover { transform: translateY(-3px) scale(1.04); }
 .btn:active { transform: translateY(1px) scale(0.96); }   /* clay squish */
@@ -181,7 +180,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Drifting clay blobs in the background */
 .blobs { position: absolute; inset: 0; pointer-events: none; z-index: 0; filter: blur(2px); }
-.blob { position: absolute; border-radius: 50%; opacity: 0.55; will-change: transform; }
+.blob { position: absolute; border-radius: 50%; opacity: 0.55; }
 .blob--pink { width: 42vmin; height: 42vmin; background: radial-gradient(circle at 35% 30%, #ffd0e2, #ff8fb1); top: -8%; left: -6%; animation: drift1 16s ease-in-out infinite; }
 .blob--blue { width: 36vmin; height: 36vmin; background: radial-gradient(circle at 35% 30%, #d6ecff, #a9d7ff); bottom: -10%; right: -4%; animation: drift2 19s ease-in-out infinite; }
 .blob--mint { width: 28vmin; height: 28vmin; background: radial-gradient(circle at 35% 30%, #d4f7e5, #a8ebc8); top: 50%; left: 8%; animation: drift3 22s ease-in-out infinite; }
@@ -219,12 +218,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
 .hero__art { position: relative; justify-self: center; }
-.pusheen--hero { animation: float 4.5s ease-in-out infinite; will-change: transform; filter: drop-shadow(0 22px 26px rgba(120,104,160,.28)); }
+.pusheen--hero { animation: float 4.5s ease-in-out infinite; filter: drop-shadow(0 22px 26px rgba(120,104,160,.28)); }
 
+/* Wrapper carries GSAP parallax transform; inner SVG keeps centering + sway */
+.balloons-layer { position: absolute; left: 50%; bottom: 76%; }
 .balloons {
-  position: absolute; left: 50%; bottom: 76%;
   transform: translateX(-50%); transform-origin: 50% 100%;
-  animation: sway 6s ease-in-out infinite; will-change: transform;
+  animation: sway 6s ease-in-out infinite;
 }
 .balloon__string { fill: none; stroke: #b9c0c9; stroke-width: 2; }
 .balloon--a { animation: bob 3.4s ease-in-out infinite; }
@@ -276,7 +276,7 @@ section { position: relative; }
 }
 .persona { padding: 1.8rem 1.4rem 2rem; text-align: center; }
 .persona__art { display: grid; place-items: center; min-height: 180px; }
-.persona__art .pusheen { animation: float 5s ease-in-out infinite; will-change: transform; }
+.persona__art .pusheen { animation: float 5s ease-in-out infinite; }
 .persona:nth-child(2) .pusheen { animation-duration: 6s; }
 .persona:nth-child(3) .pusheen { animation-duration: 5.5s; }
 .persona__name { font-size: 1.5rem; margin-top: 0.4rem; }
@@ -303,7 +303,7 @@ section { position: relative; }
   width: min(100%, var(--maxw)); margin: 0 auto;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2.5vw, 1.8rem);
 }
-.card { position: relative; overflow: hidden; transition: transform var(--dur) var(--bounce), box-shadow var(--dur) var(--ease); will-change: transform; }
+.card { position: relative; overflow: hidden; transition: transform var(--dur) var(--bounce), box-shadow var(--dur) var(--ease); }
 .card:hover { transform: translateY(-12px) rotate(-0.6deg); box-shadow: var(--clay-deep); }
 .card__tag {
   position: absolute; top: 12px; left: 12px; z-index: 2;
@@ -317,7 +317,7 @@ section { position: relative; }
   display: grid; place-items: center; padding: 1.6rem 1rem 0.5rem;
   background: radial-gradient(80% 80% at 50% 30%, rgba(255,143,177,.12), transparent);
 }
-.card__img { transition: transform 0.35s var(--bounce); will-change: transform; }
+.card__img { transition: transform 0.35s var(--bounce); }
 .card:hover .card__img { transform: scale(1.09) rotate(-1.5deg); }
 .card__body { padding: 0.6rem 1.3rem 1.6rem; text-align: center; }
 .card__name { font-size: 1.3rem; }
@@ -326,6 +326,7 @@ section { position: relative; }
 /* Buy button + reaching paw + heart spawn anchor */
 .buy { position: relative; display: inline-flex; align-items: center; }
 .btn--buy { background: var(--blue); color: #173a52; }
+.btn--buy.is-added { background: var(--mint); color: #1c5e3c; }   /* confirmation, no motion needed */
 .paw {
   position: absolute; right: -8px; top: 50%;
   transform: translate(-130%, -50%) rotate(-25deg); opacity: 0;
@@ -392,9 +393,9 @@ section { position: relative; }
   color: #eef0ff;
 }
 .end__scene { position: relative; display: inline-grid; place-items: center; margin-bottom: 1.3rem; }
-.end__scene .pusheen--sleep { animation: float 5.5s ease-in-out infinite; will-change: transform; }
+.end__scene .pusheen--sleep { animation: float 5.5s ease-in-out infinite; }
 .zzz { position: absolute; left: 64%; bottom: 62%; font-family: var(--font-head); font-weight: 700; color: #cfe0ff; }
-.z { position: absolute; opacity: 0; will-change: transform, opacity; }
+.z { position: absolute; opacity: 0; }
 .z--1 { font-size: 1.4rem; animation: zzz 3.2s ease-in-out infinite; }
 .z--2 { font-size: 1.9rem; animation: zzz 3.2s ease-in-out infinite 1.05s; }
 .z--3 { font-size: 2.5rem; animation: zzz 3.2s ease-in-out infinite 2.1s; }

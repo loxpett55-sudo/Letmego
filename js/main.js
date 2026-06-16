@@ -22,8 +22,9 @@
     // page is fully usable without animation.
     document.documentElement.classList.add("no-gsap");
     // Non-GSAP features still work:
+    initCounters();   // shows final stat values (no count-up)
     initForm();
-    initHearts(false);
+    initHearts();
     return;
   }
 
@@ -88,26 +89,37 @@
 
   /* ---------------------------------------------------------
      2. Spring/overshoot reveals on scroll
-        Slide in from a direction, then settle (back.out).
-        Siblings sharing a parent stagger naturally via batch.
+        Each element starts offset from its own direction, then
+        ScrollTrigger.batch groups siblings entering together into
+        one staggered, springy reveal (fewer triggers than 1/elem).
      --------------------------------------------------------- */
   function initReveals() {
     var items = gsap.utils.toArray("[data-reveal]");
+    if (!items.length) return;
+
+    if (reduceMotion) { gsap.set(items, { autoAlpha: 1, x: 0, y: 0 }); return; }
+
+    // Hidden resting state, offset by the element's reveal direction.
     items.forEach(function (el) {
       var dir = el.getAttribute("data-reveal-from") || "up";
-      var from = { autoAlpha: 0 };
-      if (dir === "left") from.x = -80;
-      else if (dir === "right") from.x = 80;
-      else from.y = 80;
+      var vars = { autoAlpha: 0 };
+      if (dir === "left") vars.x = -80;
+      else if (dir === "right") vars.x = 80;
+      else vars.y = 80;
+      gsap.set(el, vars);
+    });
 
-      if (reduceMotion) { gsap.set(el, { autoAlpha: 1, x: 0, y: 0 }); return; }
-
-      gsap.from(el, {
-        ...from,
-        duration: 0.9,
-        ease: "back.out(1.7)",            // overshoot then settle = springy
-        scrollTrigger: { trigger: el, start: "top 86%", toggleActions: "play none none none" }
-      });
+    ScrollTrigger.batch(items, {
+      start: "top 86%",
+      onEnter: function (batch) {
+        gsap.to(batch, {
+          autoAlpha: 1, x: 0, y: 0,
+          duration: 0.9,
+          ease: "back.out(1.7)",        // overshoot then settle = springy
+          stagger: 0.08,                 // siblings cascade in
+          overwrite: true
+        });
+      }
     });
   }
 
@@ -136,12 +148,13 @@
      4. Count-up stats when the facts section enters
      --------------------------------------------------------- */
   function initCounters() {
-    var nums = gsap.utils.toArray(".fact__num");
+    var nums = Array.prototype.slice.call(document.querySelectorAll(".fact__num"));
     nums.forEach(function (el) {
       var target = parseFloat(el.getAttribute("data-count")) || 0;
       var suffix = el.getAttribute("data-suffix") || "";
 
-      if (reduceMotion) { el.textContent = format(target) + suffix; return; }
+      // No animation available (reduced motion or GSAP blocked): show final value.
+      if (reduceMotion || !hasGSAP) { el.textContent = format(target) + suffix; return; }
 
       var obj = { v: 0 };
       gsap.to(obj, {
@@ -158,24 +171,38 @@
   }
 
   /* ---------------------------------------------------------
-     5. Floating hearts on "Buy Now"
-        useGsap=false path still spawns hearts with CSS transition.
+     5. "Buy Now": always confirm (works under reduced motion /
+        no GSAP); add floating hearts only when motion is allowed.
      --------------------------------------------------------- */
-  function initHearts(useGsap) {
+  function initHearts() {
     var buttons = document.querySelectorAll(".btn--buy");
     buttons.forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
+      btn.addEventListener("click", function () {
+        confirmBuy(btn);                 // visible feedback for everyone
         if (reduceMotion) return;
         var r = btn.getBoundingClientRect();
         var cx = r.left + r.width / 2;
         var cy = r.top + r.height / 2;
-        for (var i = 0; i < 6; i++) spawnHeart(cx, cy, useGsap);
+        for (var i = 0; i < 6; i++) spawnHeart(cx, cy);
       });
     });
   }
 
-  function spawnHeart(cx, cy, useGsap) {
+  // Brief, motion-free confirmation: label + color flip, then restore.
+  function confirmBuy(btn) {
+    if (btn.dataset.busy) return;
+    btn.dataset.busy = "1";
+    var label = btn.textContent;
+    btn.textContent = "Added ♥";
+    btn.classList.add("is-added");
+    setTimeout(function () {
+      btn.textContent = label;
+      btn.classList.remove("is-added");
+      delete btn.dataset.busy;
+    }, 1200);
+  }
+
+  function spawnHeart(cx, cy) {
     var ns = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
@@ -192,7 +219,7 @@
     var dy = -90 - Math.random() * 80;
     var rot = (Math.random() - 0.5) * 80;
 
-    if (useGsap && typeof window.gsap !== "undefined") {
+    if (hasGSAP) {
       gsap.fromTo(svg,
         { opacity: 1, scale: 0.4, x: 0, y: 0, rotation: 0 },
         { opacity: 0, scale: 1.1, x: dx, y: dy, rotation: rot, duration: 1.1 + Math.random() * 0.4,
@@ -251,7 +278,7 @@
     initReveals();
     initGradientScrub();
     initCounters();
-    initHearts(true);
+    initHearts();
     initForm();
     window.addEventListener("load", function () { ScrollTrigger.refresh(); });
   }

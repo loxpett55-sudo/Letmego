@@ -65,8 +65,10 @@
 
       <!-- Pusheen holding balloons (original illustration) -->
       <div class="hero__art" data-parallax="cat">
-        <!-- Balloons get their own group so they can sway / parallax independently -->
-        <svg class="balloons" data-parallax="balloons" viewBox="0 0 220 260" width="220" height="260" aria-hidden="true">
+        <!-- Balloons get their own group so they can sway / parallax independently.
+             GSAP parallax targets the wrapper; CSS centering + sway stay on the inner SVG. -->
+        <div class="balloons-layer" data-parallax="balloons" aria-hidden="true">
+        <svg class="balloons" viewBox="0 0 220 260" width="220" height="260">
           <g class="balloon balloon--a">
             <path class="balloon__string" d="M55 150 q6 30 -2 60" />
             <ellipse cx="55" cy="118" rx="34" ry="40" fill="#ff8fb1" />
@@ -86,6 +88,7 @@
             <path d="M173 154 l5 8 l5 -8 z" fill="#ffd98a" />
           </g>
         </svg>
+        </div>
 
         <svg class="pusheen pusheen--hero" viewBox="0 0 260 200" width="280" height="215" role="img" aria-labelledby="heroCatTitle">
           <title id="heroCatTitle">Pusheen holding a bunch of balloons</title>
@@ -319,11 +322,7 @@
       <ul class="quotes">
         <li class="quote clay" data-reveal data-reveal-from="up">
           <div class="quote__stars" aria-label="5 out of 5 stars">
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 108 20" width="98" height="18"><use href="#stars-5"/></svg>
           </div>
           <p class="quote__text">“My desk has never been this happy. The plushie judges my snacks gently.”</p>
           <div class="quote__who">
@@ -333,11 +332,7 @@
         </li>
         <li class="quote clay" data-reveal data-reveal-from="up">
           <div class="quote__stars" aria-label="5 out of 5 stars">
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 108 20" width="98" height="18"><use href="#stars-5"/></svg>
           </div>
           <p class="quote__text">“Bought the mug for the office. Three colleagues have since defected to team floof.”</p>
           <div class="quote__who">
@@ -347,11 +342,7 @@
         </li>
         <li class="quote clay" data-reveal data-reveal-from="up">
           <div class="quote__stars" aria-label="5 out of 5 stars">
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
-            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 108 20" width="98" height="18"><use href="#stars-5"/></svg>
           </div>
           <p class="quote__text">“The sticker pack is on my laptop, my water bottle, and somehow my cat.”</p>
           <div class="quote__who">
@@ -415,6 +406,11 @@
 
       <!-- Star (for ratings) -->
       <path id="star" d="M10 1 l2.6 5.5 6 .8 -4.4 4.2 1.1 6L10 14.8 4.7 17.5l1.1-6L1.4 7.3l6-.8z" fill="#ffc83d"/>
+      <!-- Five stars in a row (reused per rating) -->
+      <g id="stars-5">
+        <use href="#star" x="0" /><use href="#star" x="22" /><use href="#star" x="44" />
+        <use href="#star" x="66" /><use href="#star" x="88" />
+      </g>
 
       <!-- Cat paw -->
       <g id="paw">
