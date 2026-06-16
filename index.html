@@ -4,18 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Meet Pusheen — a playful, floating promo experience full of balloons, pizza, naps and merch." />
+  <meta name="theme-color" content="#F4F1FA" />
   <title>Pusheen · A Floofy Little World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <!-- Skip link for keyboard users -->
   <a class="skip-link" href="#meet">Skip to content</a>
 
+  <!-- Scroll progress (storytelling pattern) -->
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__brand" href="#top">
+      <svg class="nav__mark" viewBox="0 0 60 48" width="40" height="32" aria-hidden="true">
+        <use href="#pusheen-face" />
+      </svg>
+      <span>Pusheen</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#meet">Meet</a></li>
+      <li><a href="#facts">Facts</a></li>
+      <li><a href="#merch">Merch</a></li>
+      <li><a href="#love">Fan love</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="#join">Join the cuddle</a>
+  </nav>
+
   <!-- ================= HERO ================= -->
   <header class="hero" id="top">
+    <!-- Drifting clay blobs -->
+    <div class="blobs" aria-hidden="true">
+      <span class="blob blob--pink"></span>
+      <span class="blob blob--blue"></span>
+      <span class="blob blob--mint"></span>
+    </div>
+
     <!-- Background cloud parallax layer -->
     <div class="hero__clouds" data-parallax="clouds" aria-hidden="true">
       <svg class="cloud cloud--1" viewBox="0 0 200 90" width="200" height="90"><use href="#cloud" /></svg>
@@ -29,7 +57,10 @@
         <p class="eyebrow">Say hello to</p>
         <h1 class="hero__title">Pusheen<span class="hero__dot">.</span></h1>
         <p class="hero__lede">A round little cat floating through your day with balloons, snacks &amp; endless naps.</p>
-        <a class="btn btn--primary" href="#merch">Grab the merch</a>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#merch">Grab the merch</a>
+          <a class="btn btn--ghost" href="#meet">Meet the moods</a>
+        </div>
       </div>
 
       <!-- Pusheen holding balloons (original illustration) -->
@@ -38,29 +69,36 @@
         <svg class="balloons" data-parallax="balloons" viewBox="0 0 220 260" width="220" height="260" aria-hidden="true">
           <g class="balloon balloon--a">
             <path class="balloon__string" d="M55 150 q6 30 -2 60" />
-            <ellipse cx="55" cy="118" rx="34" ry="40" fill="#ff8fab" />
+            <ellipse cx="55" cy="118" rx="34" ry="40" fill="#ff8fb1" />
             <ellipse cx="45" cy="104" rx="9" ry="13" fill="#ffd0dd" opacity="0.8" />
-            <path d="M50 156 l5 8 l5 -8 z" fill="#ff8fab" />
+            <path d="M50 156 l5 8 l5 -8 z" fill="#ff8fb1" />
           </g>
           <g class="balloon balloon--b">
             <path class="balloon__string" d="M120 130 q-6 34 4 70" />
-            <ellipse cx="120" cy="92" rx="36" ry="43" fill="#9bd1ff" />
+            <ellipse cx="120" cy="92" rx="36" ry="43" fill="#a9d7ff" />
             <ellipse cx="109" cy="76" rx="10" ry="14" fill="#d6ecff" opacity="0.85" />
-            <path d="M115 132 l5 8 l5 -8 z" fill="#9bd1ff" />
+            <path d="M115 132 l5 8 l5 -8 z" fill="#a9d7ff" />
           </g>
           <g class="balloon balloon--c">
             <path class="balloon__string" d="M178 152 q8 28 0 56" />
-            <ellipse cx="178" cy="120" rx="31" ry="37" fill="#ffe08a" />
+            <ellipse cx="178" cy="120" rx="31" ry="37" fill="#ffd98a" />
             <ellipse cx="169" cy="107" rx="8" ry="12" fill="#fff1c2" opacity="0.85" />
-            <path d="M173 154 l5 8 l5 -8 z" fill="#ffe08a" />
+            <path d="M173 154 l5 8 l5 -8 z" fill="#ffd98a" />
           </g>
         </svg>
 
-        <svg class="pusheen pusheen--hero" viewBox="0 0 260 200" width="260" height="200" role="img" aria-labelledby="heroCatTitle">
+        <svg class="pusheen pusheen--hero" viewBox="0 0 260 200" width="280" height="215" role="img" aria-labelledby="heroCatTitle">
           <title id="heroCatTitle">Pusheen holding a bunch of balloons</title>
           <use href="#pusheen-base" />
+          <!-- Eyes that follow the cursor (overlaid so JS can target the pupils) -->
+          <g class="cat-eyes">
+            <ellipse cx="105" cy="92" rx="7" ry="8" fill="#ffffff" />
+            <ellipse cx="155" cy="92" rx="7" ry="8" fill="#ffffff" />
+            <circle class="eye-pupil" cx="105" cy="92" r="3.6" fill="#332f3a" />
+            <circle class="eye-pupil" cx="155" cy="92" r="3.6" fill="#332f3a" />
+          </g>
           <!-- little raised paw holding the strings -->
-          <ellipse cx="150" cy="120" rx="14" ry="10" fill="#b9c0c9" />
+          <ellipse cx="150" cy="120" rx="14" ry="10" fill="#b4bcc6" />
         </svg>
       </div>
     </div>
@@ -71,16 +109,25 @@
     </div>
   </header>
 
+  <!-- ================= MARQUEE RIBBON ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Stay floofy ✦ Snacks first ✦ Nap often ✦ Be round ✦ Stay floofy ✦ Snacks first ✦ Nap often ✦ Be round ✦&nbsp;</span>
+      <span>Stay floofy ✦ Snacks first ✦ Nap often ✦ Be round ✦ Stay floofy ✦ Snacks first ✦ Nap often ✦ Be round ✦&nbsp;</span>
+    </div>
+  </div>
+
   <main>
     <!-- ================= MEET PUSHEEN ================= -->
     <section class="meet" id="meet">
-      <div class="section-head">
+      <div class="section-head" data-reveal data-reveal-from="up">
+        <span class="pill">The many moods</span>
         <h2 class="section-title">Meet Pusheen</h2>
         <p class="section-sub">One cat, many moods. Here are a few of our favourites.</p>
       </div>
 
       <ul class="personas">
-        <li class="persona" data-reveal data-reveal-from="left">
+        <li class="persona clay" data-reveal data-reveal-from="left">
           <div class="persona__art">
             <svg class="pusheen" viewBox="0 0 260 200" width="220" height="170" role="img" aria-labelledby="pizzaTitle">
               <title id="pizzaTitle">Pusheen eating a slice of pizza</title>
@@ -98,14 +145,14 @@
           <p class="persona__desc">Will absolutely share. (Will not actually share.)</p>
         </li>
 
-        <li class="persona" data-reveal data-reveal-from="up">
+        <li class="persona clay" data-reveal data-reveal-from="up">
           <div class="persona__art">
             <svg class="pusheen pusheen--sleep" viewBox="0 0 260 200" width="220" height="170" role="img" aria-labelledby="sleepTitle">
               <title id="sleepTitle">Sleeping Pusheen</title>
               <use href="#pusheen-base" />
               <!-- closed sleepy eyes override -->
-              <path d="M96 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M146 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M96 96 q9 7 18 0" fill="none" stroke="#332f3a" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M146 96 q9 7 18 0" fill="none" stroke="#332f3a" stroke-width="3.5" stroke-linecap="round"/>
               <text class="zsmall" x="186" y="70">z</text>
             </svg>
           </div>
@@ -113,7 +160,7 @@
           <p class="persona__desc">Professional napper. Currently off the clock.</p>
         </li>
 
-        <li class="persona" data-reveal data-reveal-from="right">
+        <li class="persona clay" data-reveal data-reveal-from="right">
           <div class="persona__art">
             <svg class="pusheen" viewBox="0 0 260 200" width="220" height="170" role="img" aria-labelledby="detectiveTitle">
               <title id="detectiveTitle">Detective Pusheen with a magnifying glass</title>
@@ -124,8 +171,8 @@
                 <path d="M8 14 q26 -26 52 0 Z" fill="#b07e54"/>
               </g>
               <!-- magnifying glass -->
-              <g transform="translate(150 104)" stroke="#5b6470" stroke-width="4" fill="none">
-                <circle cx="20" cy="0" r="14" fill="rgba(155,209,255,.35)"/>
+              <g transform="translate(150 104)" stroke="#5b5560" stroke-width="4" fill="none">
+                <circle cx="20" cy="0" r="14" fill="rgba(169,215,255,.4)"/>
                 <line x1="31" y1="11" x2="44" y2="24" stroke-linecap="round"/>
               </g>
             </svg>
@@ -136,23 +183,47 @@
       </ul>
     </section>
 
+    <!-- ================= FUN FACTS (count-up) ================= -->
+    <section class="facts" id="facts">
+      <div class="facts__grid">
+        <div class="fact clay" data-reveal data-reveal-from="up">
+          <span class="fact__num" data-count="18" data-suffix="h">0</span>
+          <span class="fact__label">napped per day</span>
+        </div>
+        <div class="fact clay" data-reveal data-reveal-from="up">
+          <span class="fact__num" data-count="9000" data-suffix="+">0</span>
+          <span class="fact__label">snacks reviewed</span>
+        </div>
+        <div class="fact clay" data-reveal data-reveal-from="up">
+          <span class="fact__num" data-count="100" data-suffix="%">0</span>
+          <span class="fact__label">floof, certified</span>
+        </div>
+        <div class="fact clay" data-reveal data-reveal-from="up">
+          <span class="fact__num" data-count="42" data-suffix="m">0</span>
+          <span class="fact__label">hearts melted</span>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= MERCH ================= -->
     <section class="merch" id="merch">
-      <div class="section-head">
+      <div class="section-head" data-reveal data-reveal-from="up">
+        <span class="pill">Shop the floof</span>
         <h2 class="section-title">Take Pusheen home</h2>
         <p class="section-sub">A little floof for every shelf, desk and pocket.</p>
       </div>
 
       <div class="cards">
         <!-- Card: Plushie -->
-        <article class="card" data-reveal data-reveal-from="up">
+        <article class="card clay" data-reveal data-reveal-from="up">
+          <span class="card__tag">Bestseller</span>
           <div class="card__media">
             <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen plushie">
               <ellipse cx="100" cy="92" rx="78" ry="58" fill="#c7ced6"/>
               <ellipse cx="100" cy="100" rx="60" ry="40" fill="#dde2e8"/>
-              <circle cx="80" cy="80" r="4.5" fill="#3a3f47"/>
-              <circle cx="120" cy="80" r="4.5" fill="#3a3f47"/>
-              <path d="M96 90 q4 4 8 0" fill="none" stroke="#3a3f47" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="80" cy="80" r="4.5" fill="#332f3a"/>
+              <circle cx="120" cy="80" r="4.5" fill="#332f3a"/>
+              <path d="M96 90 q4 4 8 0" fill="none" stroke="#332f3a" stroke-width="3" stroke-linecap="round"/>
               <path d="M44 50 l14 -18 l10 20 z" fill="#c7ced6"/>
               <path d="M156 50 l-14 -18 l-10 20 z" fill="#c7ced6"/>
               <line x1="60" y1="84" x2="42" y2="80" stroke="#9aa2ad" stroke-width="2.5" stroke-linecap="round"/>
@@ -163,76 +234,151 @@
             <h3 class="card__name">Squishy Plushie</h3>
             <p class="card__price">$24</p>
             <div class="buy">
-              <a class="btn btn--buy" href="#">Buy Now</a>
+              <button class="btn btn--buy" type="button">Buy Now</button>
               <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
             </div>
           </div>
         </article>
 
         <!-- Card: Mug -->
-        <article class="card" data-reveal data-reveal-from="up">
+        <article class="card clay" data-reveal data-reveal-from="up">
           <div class="card__media">
             <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen mug">
               <rect x="52" y="46" width="78" height="78" rx="14" fill="#dde2e8"/>
               <path d="M130 64 h16 a16 16 0 0 1 0 40 h-16" fill="none" stroke="#c7ced6" stroke-width="10"/>
               <ellipse cx="91" cy="92" rx="26" ry="20" fill="#c7ced6"/>
-              <circle cx="82" cy="86" r="3.5" fill="#3a3f47"/>
-              <circle cx="100" cy="86" r="3.5" fill="#3a3f47"/>
-              <path d="M88 94 q3 3 6 0" fill="none" stroke="#3a3f47" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="82" cy="86" r="3.5" fill="#332f3a"/>
+              <circle cx="100" cy="86" r="3.5" fill="#332f3a"/>
+              <path d="M88 94 q3 3 6 0" fill="none" stroke="#332f3a" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="card__body">
             <h3 class="card__name">Floof Mug</h3>
             <p class="card__price">$16</p>
             <div class="buy">
-              <a class="btn btn--buy" href="#">Buy Now</a>
+              <button class="btn btn--buy" type="button">Buy Now</button>
               <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
             </div>
           </div>
         </article>
 
         <!-- Card: Notebook -->
-        <article class="card" data-reveal data-reveal-from="up">
+        <article class="card clay" data-reveal data-reveal-from="up">
           <div class="card__media">
             <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen notebook">
-              <rect x="58" y="34" width="86" height="104" rx="10" fill="#9bd1ff"/>
+              <rect x="58" y="34" width="86" height="104" rx="10" fill="#a9d7ff"/>
               <rect x="58" y="34" width="16" height="104" rx="6" fill="#7bbef2"/>
               <ellipse cx="106" cy="86" rx="24" ry="18" fill="#dde2e8"/>
-              <circle cx="98" cy="82" r="3.2" fill="#3a3f47"/>
-              <circle cx="114" cy="82" r="3.2" fill="#3a3f47"/>
-              <path d="M103 90 q3 3 6 0" fill="none" stroke="#3a3f47" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="98" cy="82" r="3.2" fill="#332f3a"/>
+              <circle cx="114" cy="82" r="3.2" fill="#332f3a"/>
+              <path d="M103 90 q3 3 6 0" fill="none" stroke="#332f3a" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="card__body">
             <h3 class="card__name">Idea Notebook</h3>
             <p class="card__price">$12</p>
             <div class="buy">
-              <a class="btn btn--buy" href="#">Buy Now</a>
+              <button class="btn btn--buy" type="button">Buy Now</button>
               <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
             </div>
           </div>
         </article>
 
         <!-- Card: Sticker pack -->
-        <article class="card" data-reveal data-reveal-from="up">
+        <article class="card clay" data-reveal data-reveal-from="up">
+          <span class="card__tag card__tag--new">New</span>
           <div class="card__media">
             <svg class="card__img" viewBox="0 0 200 160" width="200" height="160" role="img" aria-label="Pusheen sticker pack">
-              <rect x="40" y="48" width="56" height="56" rx="12" fill="#ffe08a" transform="rotate(-8 68 76)"/>
-              <rect x="96" y="54" width="56" height="56" rx="12" fill="#ff8fab" transform="rotate(7 124 82)"/>
+              <rect x="40" y="48" width="56" height="56" rx="12" fill="#ffd98a" transform="rotate(-8 68 76)"/>
+              <rect x="96" y="54" width="56" height="56" rx="12" fill="#ff8fb1" transform="rotate(7 124 82)"/>
               <ellipse cx="120" cy="84" rx="18" ry="14" fill="#dde2e8" transform="rotate(7 120 84)"/>
-              <circle cx="114" cy="80" r="2.8" fill="#3a3f47"/>
-              <circle cx="126" cy="80" r="2.8" fill="#3a3f47"/>
+              <circle cx="114" cy="80" r="2.8" fill="#332f3a"/>
+              <circle cx="126" cy="80" r="2.8" fill="#332f3a"/>
             </svg>
           </div>
           <div class="card__body">
             <h3 class="card__name">Sticker Pack</h3>
             <p class="card__price">$8</p>
             <div class="buy">
-              <a class="btn btn--buy" href="#">Buy Now</a>
+              <button class="btn btn--buy" type="button">Buy Now</button>
               <svg class="paw" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><use href="#paw" /></svg>
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ================= FAN LOVE (social proof) ================= -->
+    <section class="love" id="love">
+      <div class="section-head" data-reveal data-reveal-from="up">
+        <span class="pill">Social purr-oof</span>
+        <h2 class="section-title">Fan love</h2>
+        <p class="section-sub">What the internet says between naps.</p>
+      </div>
+
+      <ul class="quotes">
+        <li class="quote clay" data-reveal data-reveal-from="up">
+          <div class="quote__stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+          </div>
+          <p class="quote__text">“My desk has never been this happy. The plushie judges my snacks gently.”</p>
+          <div class="quote__who">
+            <span class="avatar" style="--a:#ffd0dd">M</span>
+            <span><strong>Mina</strong><br>Verified cuddler</span>
+          </div>
+        </li>
+        <li class="quote clay" data-reveal data-reveal-from="up">
+          <div class="quote__stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+          </div>
+          <p class="quote__text">“Bought the mug for the office. Three colleagues have since defected to team floof.”</p>
+          <div class="quote__who">
+            <span class="avatar" style="--a:#a9d7ff">J</span>
+            <span><strong>Jonas</strong><br>Reformed dog person</span>
+          </div>
+        </li>
+        <li class="quote clay" data-reveal data-reveal-from="up">
+          <div class="quote__stars" aria-label="5 out of 5 stars">
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+            <svg viewBox="0 0 20 20" width="18" height="18"><use href="#star"/></svg>
+          </div>
+          <p class="quote__text">“The sticker pack is on my laptop, my water bottle, and somehow my cat.”</p>
+          <div class="quote__who">
+            <span class="avatar" style="--a:#a8ebc8">P</span>
+            <span><strong>Priya</strong><br>Chief sticker officer</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= JOIN / NEWSLETTER CTA ================= -->
+    <section class="join" id="join">
+      <div class="join__card clay" data-reveal data-reveal-from="up">
+        <svg class="join__cat pusheen" viewBox="0 0 260 200" width="150" height="115" aria-hidden="true">
+          <use href="#pusheen-base" />
+        </svg>
+        <h2 class="section-title">Join the cuddle club</h2>
+        <p class="section-sub">Floofy news, drops &amp; nap reminders. No spam, just snacks.</p>
+        <form class="join__form" novalidate>
+          <div class="field">
+            <label class="field__label" for="email">Email address</label>
+            <input class="field__input" id="email" name="email" type="email" inputmode="email"
+                   autocomplete="email" placeholder="you@floof.cat" required aria-describedby="emailHelp" />
+            <p class="field__msg" id="emailHelp" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--primary join__submit" type="submit">Subscribe</button>
+        </form>
       </div>
     </section>
   </main>
@@ -248,11 +394,14 @@
       <svg class="pusheen pusheen--sleep" viewBox="0 0 260 200" width="240" height="184" role="img" aria-labelledby="footerSleep">
         <title id="footerSleep">Pusheen sleeping</title>
         <use href="#pusheen-base" />
-        <path d="M96 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M146 96 q9 7 18 0" fill="none" stroke="#3a3f47" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M96 96 q9 7 18 0" fill="none" stroke="#332f3a" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M146 96 q9 7 18 0" fill="none" stroke="#332f3a" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
     </div>
-    <p class="end__text">The end. Pusheen is napping now. 🐾</p>
+    <p class="end__text">The end. Pusheen is napping now.</p>
+    <nav class="end__links" aria-label="Footer">
+      <a href="#meet">Meet</a><a href="#merch">Merch</a><a href="#love">Fan love</a><a href="#join">Join</a>
+    </nav>
     <p class="end__fine">An original, unofficial fan tribute. “Pusheen” artwork here is hand-drawn for this demo.</p>
   </footer>
 
@@ -264,6 +413,9 @@
         <path d="M40 70 a30 30 0 0 1 4 -58 a34 34 0 0 1 64 -6 a28 28 0 0 1 50 18 a26 26 0 0 1 -6 52 Z" fill="#ffffff"/>
       </g>
 
+      <!-- Star (for ratings) -->
+      <path id="star" d="M10 1 l2.6 5.5 6 .8 -4.4 4.2 1.1 6L10 14.8 4.7 17.5l1.1-6L1.4 7.3l6-.8z" fill="#ffc83d"/>
+
       <!-- Cat paw -->
       <g id="paw">
         <ellipse cx="20" cy="26" rx="11" ry="9" fill="#c7ced6"/>
@@ -271,6 +423,21 @@
         <circle cx="20" cy="10" r="4.2" fill="#c7ced6"/>
         <circle cx="31" cy="14" r="4" fill="#c7ced6"/>
         <ellipse cx="20" cy="27" rx="5" ry="4" fill="#ffb0c1"/>
+      </g>
+
+      <!-- A tiny floating heart (spawned on Buy Now) -->
+      <path id="heart" d="M12 21 C12 21 3 14 3 8.5 A4.5 4.5 0 0 1 12 6 A4.5 4.5 0 0 1 21 8.5 C21 14 12 21 12 21 Z" fill="#ff8fb1"/>
+
+      <!-- Compact face for the navbar logo -->
+      <g id="pusheen-face">
+        <ellipse cx="30" cy="26" rx="26" ry="19" fill="#c7ced6"/>
+        <path d="M10 16 l4 -12 l10 9 z" fill="#c7ced6"/>
+        <path d="M50 16 l-4 -12 l-10 9 z" fill="#c7ced6"/>
+        <circle cx="22" cy="24" r="2.6" fill="#332f3a"/>
+        <circle cx="38" cy="24" r="2.6" fill="#332f3a"/>
+        <ellipse cx="14" cy="30" rx="4" ry="2.6" fill="#ffc2cf" opacity="0.85"/>
+        <ellipse cx="46" cy="30" rx="4" ry="2.6" fill="#ffc2cf" opacity="0.85"/>
+        <path d="M27 30 q3 3 6 0" fill="none" stroke="#332f3a" stroke-width="2" stroke-linecap="round"/>
       </g>
 
       <!-- Base Pusheen body: a chubby gray tabby. Reused everywhere. -->
@@ -286,14 +453,14 @@
         <path d="M86 70 l8 -26 l20 18 z" fill="#c7ced6"/>
         <path d="M174 70 l-8 -26 l-20 18 z" fill="#c7ced6"/>
         <!-- eyes -->
-        <circle cx="105" cy="92" r="5" fill="#3a3f47"/>
-        <circle cx="155" cy="92" r="5" fill="#3a3f47"/>
+        <circle cx="105" cy="92" r="5" fill="#332f3a"/>
+        <circle cx="155" cy="92" r="5" fill="#332f3a"/>
         <!-- blush -->
         <ellipse cx="92" cy="104" rx="8" ry="5" fill="#ffc2cf" opacity="0.8"/>
         <ellipse cx="168" cy="104" rx="8" ry="5" fill="#ffc2cf" opacity="0.8"/>
         <!-- nose + mouth -->
         <path d="M127 100 l6 0 l-3 4 z" fill="#8a929d"/>
-        <path d="M122 108 q8 6 16 0" fill="none" stroke="#3a3f47" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M122 108 q8 6 16 0" fill="none" stroke="#332f3a" stroke-width="2.6" stroke-linecap="round"/>
         <!-- whiskers -->
         <path d="M70 92 l22 4 M70 104 l22 0 M190 92 l-22 4 M190 104 l-22 0" stroke="#aab2bc" stroke-width="2.4" stroke-linecap="round"/>
         <!-- little feet -->
