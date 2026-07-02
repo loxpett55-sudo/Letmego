@@ -12,6 +12,7 @@ llm_client.py — асинхронный клиент для локальног�
 обрабатывать в хендлерах.
 """
 
+import asyncio
 import logging
 from typing import Any
 
@@ -98,7 +99,9 @@ class LLMClient:
         except aiohttp.ClientConnectorError as exc:
             logger.error("LLM-сервер недоступен (%s): %s", self._settings.api_url, exc)
             raise LLMUnavailableError(str(exc)) from exc
-        except TimeoutError as exc:
+        # В Python 3.10 asyncio.TimeoutError — отдельный класс,
+        # с 3.11 он стал псевдонимом встроенного TimeoutError.
+        except (TimeoutError, asyncio.TimeoutError) as exc:
             logger.error(
                 "Таймаут %d с при обращении к LLM.", self._settings.request_timeout
             )

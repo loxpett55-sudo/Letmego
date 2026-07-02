@@ -65,6 +65,39 @@ def _get_env(name: str, default: str | None = None, *, required: bool = False) -
     return value if value is not None else ""
 
 
+def _get_env_int(name: str, default: str) -> int:
+    """
+    Читает целочисленную переменную окружения.
+
+    Терпимо относится к разделителям тысяч («8,192», «8 192», «8_192»),
+    которые часто попадают в .env при копировании из интерфейсов
+    LM Studio / Ollama.
+    """
+    raw = _get_env(name, default=default)
+    cleaned = raw.replace(",", "").replace("_", "").replace(" ", "").strip()
+    try:
+        return int(cleaned)
+    except ValueError:
+        raise RuntimeError(
+            f"Переменная окружения {name} должна быть целым числом, "
+            f"получено: {raw!r}. Укажите число без лишних символов, "
+            f"например: {name}={default}"
+        ) from None
+
+
+def _get_env_float(name: str, default: str) -> float:
+    """Читает вещественную переменную окружения (принимает и запятую: «0,7»)."""
+    raw = _get_env(name, default=default)
+    cleaned = raw.replace(",", ".").replace(" ", "").strip()
+    try:
+        return float(cleaned)
+    except ValueError:
+        raise RuntimeError(
+            f"Переменная окружения {name} должна быть числом, "
+            f"получено: {raw!r}. Пример: {name}={default}"
+        ) from None
+
+
 def load_config() -> Config:
     """Загружает .env и собирает объект конфигурации."""
     load_dotenv()
@@ -80,10 +113,10 @@ def load_config() -> Config:
             ),
             model_name=_get_env("LLM_MODEL_NAME", default="llama3.1:8b"),
             api_key=_get_env("LLM_API_KEY", default="not-needed"),
-            max_history_messages=int(_get_env("LLM_MAX_HISTORY_MESSAGES", default="20")),
-            max_tokens=int(_get_env("LLM_MAX_TOKENS", default="1024")),
-            temperature=float(_get_env("LLM_TEMPERATURE", default="0.7")),
-            request_timeout=int(_get_env("LLM_REQUEST_TIMEOUT", default="120")),
+            max_history_messages=_get_env_int("LLM_MAX_HISTORY_MESSAGES", default="20"),
+            max_tokens=_get_env_int("LLM_MAX_TOKENS", default="1024"),
+            temperature=_get_env_float("LLM_TEMPERATURE", default="0.7"),
+            request_timeout=_get_env_int("LLM_REQUEST_TIMEOUT", default="120"),
         ),
     )
 
