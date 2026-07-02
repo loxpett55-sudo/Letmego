@@ -21,6 +21,10 @@ class TgBot:
     """Настройки Telegram-бота."""
 
     token: str
+    # Прокси для доступа к api.telegram.org, если он блокируется провайдером.
+    # Форматы: socks5://user:pass@host:port, socks5://host:port, http://host:port.
+    # Пустая строка — работать без прокси.
+    proxy_url: str
 
 
 @dataclass(frozen=True)
@@ -105,6 +109,7 @@ def load_config() -> Config:
     config = Config(
         tg_bot=TgBot(
             token=_get_env("BOT_TOKEN", required=True),
+            proxy_url=_get_env("TELEGRAM_PROXY_URL", default="").strip(),
         ),
         llm=LLMSettings(
             api_url=_get_env(
